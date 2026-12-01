@@ -1,0 +1,674 @@
+[
+  {
+    "timestamp": "2026-11-07T12:03:02.083058+00:00",
+    "filename": "bohemian_rhapsody_test.mp3",
+    "file_size_bytes": 4194304,
+    "file_size_mb": 4.0,
+    "audio_duration_seconds": 180.0,
+    "metrics": {
+      "ffmpeg_extraction_seconds": 0.42,
+      "demucs_separation_seconds": 4.15,
+      "whisper_transcription_seconds": 2.3,
+      "total_processing_seconds": 6.87,
+      "speed_vs_realtime": 26.2
+    }
+  },
+  {
+    "timestamp": "2026-11-07T12:22:42.127709+00:00",
+    "filename": "French Montana - Unforgettable ft. Swae Lee - FrenchMontanaVEVO.mp3",
+    "file_size_bytes": 11482383,
+    "file_size_mb": 10.95,
+    "audio_duration_seconds": null,
+    "metrics": {
+      "ffmpeg_extraction_seconds": 0.034,
+      "demucs_separation_seconds": 109.16,
+      "whisper_transcription_seconds": 399.775,
+      "total_processing_seconds": 508.969,
+      "speed_vs_realtime": null
+    }
+  },
+  {
+    "timestamp": "2026-11-07T12:25:35.688360+00:00",
+    "filename": "French Montana - Unforgettable ft. Swae Lee - FrenchMontanaVEVO.mp3",
+    "file_size_bytes": 11482383,
+    "file_size_mb": 10.95,
+    "audio_duration_seconds": null,
+    "metrics": {
+      "ffmpeg_extraction_seconds": 0.05,
+      "demucs_separation_seconds": 112.743,
+      "whisper_transcription_seconds": null,
+      "total_processing_seconds": 112.793,
+      "speed_vs_realtime": null
+    }
+  },
+  {
+    "timestamp": "2026-11-07T13:43:47.421317+00:00",
+    "filename": "Sanam - Main Hoon.mp3",
+    "file_size_bytes": 8763383,
+    "file_size_mb": 8.36,
+    "audio_duration_seconds": null,
+    "metrics": {
+      "ffmpeg_extraction_seconds": 0.003,
+      "demucs_separation_seconds": 80.775,
+      "whisper_transcription_seconds": null,
+      "total_processing_seconds": 80.778,
+      "speed_vs_realtime": null
+    }
+  },
+  {
+    "timestamp": "2026-11-07T13:45:54.526976+00:00",
+    "filename": "French Montana - Unforgettable ft. Swae Lee - FrenchMontanaVEVO.mp3",
+    "file_size_bytes": 11482383,
+    "file_size_mb": 10.95,
+    "audio_duration_seconds": null,
+    "metrics": {
+      "ffmpeg_extraction_seconds": 0.002,
+      "demucs_separation_seconds": 110.323,
+      "whisper_transcription_seconds": null,
+      "total_processing_seconds": 110.325,
+      "speed_vs_realtime": null
+    }
+  },
+  {
+    "timestamp": "2026-11-07T13:48:55.406123+00:00",
+    "filename": "Sanam - Main Hoon.mp3",
+    "file_size_bytes": 8763383,
+    "file_size_mb": 8.36,
+    "audio_duration_seconds": null,
+    "metrics": {
+      "ffmpeg_extraction_seconds": 0.002,
+      "demucs_separation_seconds": 82.365,
+      "whisper_transcription_seconds": null,
+      "total_processing_seconds": 82.367,
+      "speed_vs_realtime": null
+    }
+  },
+  {
+    "timestamp": "2026-11-10T13:45:55.813794+00:00",
+    "filename": "Sanam - Main Hoon.mp3",
+    "file_size_bytes": 8763383,
+    "file_size_mb": 8.36,
+    "audio_duration_seconds": null,
+    "metrics": {
+      "ffmpeg_extraction_seconds": 0.042,
+      "demucs_separation_seconds": 81.507,
+      "whisper_transcription_seconds": null,
+      "total_processing_seconds": 81.549,
+      "speed_vs_realtime": null
+    }
+  },
+  {
+    "timestamp": "2026-11-10T13:49:24.985921+00:00",
+    "filename": "French Montana - Unforgettable ft. Swae Lee - FrenchMontanaVEVO.mp3",
+    "file_size_bytes": 11482383,
+    "file_size_mb": 10.95,
+    "audio_duration_seconds": null,
+    "metrics": {
+      "ffmpeg_extraction_seconds": 0.001,
+      "demucs_separation_seconds": 100.752,
+      "whisper_transcription_seconds": null,
+      "total_processing_seconds": 100.753,
+      "speed_vs_realtime": null
+    }
+  },
+  {
+    "timestamp": "2026-11-10T13:59:44.143365+00:00",
+    "filename": "Sanam - Main Hoon.mp3",
+    "file_size_bytes": 8763383,
+    "file_size_mb": 8.36,
+    "audio_duration_seconds": null,
+    "metrics": {
+      "ffmpeg_extraction_seconds": 0.039,
+      "demucs_separation_seconds": 83.882,
+      "whisper_transcription_seconds": null,
+      "total_processing_seconds": 83.921,
+      "speed_vs_realtime": null
+    }
+  },
+  {
+    "timestamp": "2026-11-10T18:25:48.927950+00:00",
+    "filename": "Sanam - Main Hoon.mp3",
+    "file_size_bytes": 8763383,
+    "file_size_mb": 8.36,
+    "audio_duration_seconds": null,
+    "metrics": {
+      "ffmpeg_extraction_seconds": 0.006,
+      "demucs_separation_seconds": 81.182,
+      "whisper_transcription_seconds": null,
+      "total_processing_seconds": 81.188,
+      "speed_vs_realtime": null
+    }
+  },
+  {
+    "timestamp": "2026-11-10T18:45:11.153432+00:00",
+    "filename": "Sanam - Main Hoon.mp3",
+    "file_size_bytes": 8763383,
+    "file_size_mb": 8.36,
+    "audio_duration_seconds": null,
+    "metrics": {
+      "ffmpeg_extraction_seconds": 0.001,
+      "demucs_separation_seconds": 78.843,
+      "whisper_transcription_seconds": null,
+      "total_processing_seconds": 78.844,
+      "speed_vs_realtime": null
+    }
+  },
+  {
+    "timestamp": "2026-11-10T19:11:02.266002+00:00",
+    "filename": "Sanam - Main Hoon.mp3",
+    "file_size_bytes": 8763383,
+    "file_size_mb": 8.36,
+    "audio_duration_seconds": null,
+    "metrics": {
+      "ffmpeg_extraction_seconds": 0.001,
+      "demucs_separation_seconds": 74.17,
+      "whisper_transcription_seconds": null,
+      "total_processing_seconds": 74.171,
+      "speed_vs_realtime": null
+    }
+  },
+  {
+    "timestamp": "2026-11-10T19:29:16.752645+00:00",
+    "filename": "French Montana - Unforgettable ft. Swae Lee - FrenchMontanaVEVO.mp3",
+    "file_size_bytes": 11482383,
+    "file_size_mb": 10.95,
+    "audio_duration_seconds": null,
+    "metrics": {
+      "ffmpeg_extraction_seconds": 0.062,
+      "demucs_separation_seconds": 93.165,
+      "whisper_transcription_seconds": null,
+      "total_processing_seconds": 93.227,
+      "speed_vs_realtime": null
+    }
+  },
+  {
+    "timestamp": "2026-11-10T19:37:27.844540+00:00",
+    "filename": "French Montana - Unforgettable ft. Swae Lee - FrenchMontanaVEVO.mp3",
+    "file_size_bytes": 11482383,
+    "file_size_mb": 10.95,
+    "audio_duration_seconds": null,
+    "metrics": {
+      "ffmpeg_extraction_seconds": 0.055,
+      "demucs_separation_seconds": 101.481,
+      "whisper_transcription_seconds": null,
+      "total_processing_seconds": 101.536,
+      "speed_vs_realtime": null
+    }
+  },
+  {
+    "timestamp": "2026-11-10T19:40:08.386499+00:00",
+    "filename": "French Montana - Unforgettable ft. Swae Lee - FrenchMontanaVEVO.mp3",
+    "file_size_bytes": 11482383,
+    "file_size_mb": 10.95,
+    "audio_duration_seconds": null,
+    "metrics": {
+      "ffmpeg_extraction_seconds": 0.059,
+      "demucs_separation_seconds": 105.55,
+      "whisper_transcription_seconds": null,
+      "total_processing_seconds": 105.609,
+      "speed_vs_realtime": null
+    }
+  },
+  {
+    "timestamp": "2026-11-10T19:44:32.724352+00:00",
+    "filename": "Sanam - Main Hoon.mp3",
+    "file_size_bytes": 8763383,
+    "file_size_mb": 8.36,
+    "audio_duration_seconds": null,
+    "metrics": {
+      "ffmpeg_extraction_seconds": 0.002,
+      "demucs_separation_seconds": 80.861,
+      "whisper_transcription_seconds": null,
+      "total_processing_seconds": 80.863,
+      "speed_vs_realtime": null
+    }
+  },
+  {
+    "timestamp": "2026-11-13T06:29:49.951680+00:00",
+    "filename": "French Montana - Unforgettable ft. Swae Lee - FrenchMontanaVEVO.mp3",
+    "file_size_bytes": 11482383,
+    "file_size_mb": 10.95,
+    "audio_duration_seconds": null,
+    "metrics": {
+      "ffmpeg_extraction_seconds": 2.151,
+      "demucs_separation_seconds": 588.381,
+      "whisper_transcription_seconds": 20.347,
+      "total_processing_seconds": 610.879,
+      "speed_vs_realtime": null
+    }
+  },
+  {
+    "timestamp": "2026-11-13T06:35:06.631147+00:00",
+    "filename": "French Montana - Unforgettable ft. Swae Lee - FrenchMontanaVEVO.mp3",
+    "file_size_bytes": 11482383,
+    "file_size_mb": 10.95,
+    "audio_duration_seconds": null,
+    "metrics": {
+      "ffmpeg_extraction_seconds": 0.003,
+      "demucs_separation_seconds": 160.617,
+      "whisper_transcription_seconds": 29.609,
+      "total_processing_seconds": 190.229,
+      "speed_vs_realtime": null
+    }
+  },
+  {
+    "timestamp": "2026-11-13T06:35:19.903124+00:00",
+    "filename": "French Montana - Unforgettable ft. Swae Lee - FrenchMontanaVEVO.mp3",
+    "file_size_bytes": 11482383,
+    "file_size_mb": 10.95,
+    "audio_duration_seconds": null,
+    "metrics": {
+      "ffmpeg_extraction_seconds": 0.041,
+      "demucs_separation_seconds": 172.03,
+      "whisper_transcription_seconds": 128.364,
+      "total_processing_seconds": 300.435,
+      "speed_vs_realtime": null
+    }
+  },
+  {
+    "timestamp": "2026-11-13T06:37:39.487145+00:00",
+    "filename": "French Montana - Unforgettable ft. Swae Lee - FrenchMontanaVEVO.mp3",
+    "file_size_bytes": 11482383,
+    "file_size_mb": 10.95,
+    "audio_duration_seconds": null,
+    "metrics": {
+      "ffmpeg_extraction_seconds": 0.05,
+      "demucs_separation_seconds": 137.433,
+      "whisper_transcription_seconds": null,
+      "total_processing_seconds": 137.483,
+      "speed_vs_realtime": null
+    }
+  },
+  {
+    "timestamp": "2026-11-13T06:42:45.180444+00:00",
+    "filename": "Sanam - Main Hoon.mp3",
+    "file_size_bytes": 8763383,
+    "file_size_mb": 8.36,
+    "audio_duration_seconds": null,
+    "metrics": {
+      "ffmpeg_extraction_seconds": 0.004,
+      "demucs_separation_seconds": 167.599,
+      "whisper_transcription_seconds": null,
+      "total_processing_seconds": 167.603,
+      "speed_vs_realtime": null
+    }
+  },
+  {
+    "timestamp": "2026-11-13T06:42:46.005423+00:00",
+    "filename": "French Montana - Unforgettable ft. Swae Lee - FrenchMontanaVEVO.mp3",
+    "file_size_bytes": 11482383,
+    "file_size_mb": 10.95,
+    "audio_duration_seconds": null,
+    "metrics": {
+      "ffmpeg_extraction_seconds": 0.002,
+      "demucs_separation_seconds": 195.599,
+      "whisper_transcription_seconds": null,
+      "total_processing_seconds": 195.601,
+      "speed_vs_realtime": null
+    }
+  },
+  {
+    "timestamp": "2026-11-13T06:44:04.155838+00:00",
+    "filename": "Sanam - Main Hoon.mp3",
+    "file_size_bytes": 8763383,
+    "file_size_mb": 8.36,
+    "audio_duration_seconds": null,
+    "metrics": {
+      "ffmpeg_extraction_seconds": 0.114,
+      "demucs_separation_seconds": 99.448,
+      "whisper_transcription_seconds": null,
+      "total_processing_seconds": 99.562,
+      "speed_vs_realtime": null
+    }
+  },
+  {
+    "timestamp": "2026-11-13T06:49:55.338738+00:00",
+    "filename": "French Montana - Unforgettable ft. Swae Lee - FrenchMontanaVEVO.mp3",
+    "file_size_bytes": 11482383,
+    "file_size_mb": 10.95,
+    "audio_duration_seconds": null,
+    "metrics": {
+      "ffmpeg_extraction_seconds": 0.002,
+      "demucs_separation_seconds": 180.483,
+      "whisper_transcription_seconds": null,
+      "total_processing_seconds": 180.485,
+      "speed_vs_realtime": null
+    }
+  },
+  {
+    "timestamp": "2026-11-13T06:58:24.027261+00:00",
+    "filename": "LAAVAN Music Video Jasmine Sandlas Mofusion Pro Media.mp3",
+    "file_size_bytes": 7539106,
+    "file_size_mb": 7.19,
+    "audio_duration_seconds": null,
+    "metrics": {
+      "ffmpeg_extraction_seconds": 0.002,
+      "demucs_separation_seconds": 86.82,
+      "whisper_transcription_seconds": 153.666,
+      "total_processing_seconds": 240.488,
+      "speed_vs_realtime": null
+    }
+  },
+  {
+    "timestamp": "2026-11-13T07:01:45.691871+00:00",
+    "filename": "Sanam - Main Hoon.mp3",
+    "file_size_bytes": 8763383,
+    "file_size_mb": 8.36,
+    "audio_duration_seconds": null,
+    "metrics": {
+      "ffmpeg_extraction_seconds": 0.002,
+      "demucs_separation_seconds": 134.557,
+      "whisper_transcription_seconds": null,
+      "total_processing_seconds": 134.559,
+      "speed_vs_realtime": null
+    }
+  },
+  {
+    "timestamp": "2026-11-13T07:02:43.579965+00:00",
+    "filename": "French Montana - Unforgettable ft. Swae Lee - FrenchMontanaVEVO.mp3",
+    "file_size_bytes": 11482383,
+    "file_size_mb": 10.95,
+    "audio_duration_seconds": null,
+    "metrics": {
+      "ffmpeg_extraction_seconds": 0.001,
+      "demucs_separation_seconds": 208.577,
+      "whisper_transcription_seconds": null,
+      "total_processing_seconds": 208.578,
+      "speed_vs_realtime": null
+    }
+  },
+  {
+    "timestamp": "2026-11-13T07:04:50.486477+00:00",
+    "filename": "Lil Nas X - Old Town Road Official Video ft. Billy Ray Cyrus.mp3",
+    "file_size_bytes": 6352384,
+    "file_size_mb": 6.06,
+    "audio_duration_seconds": null,
+    "metrics": {
+      "ffmpeg_extraction_seconds": 0.002,
+      "demucs_separation_seconds": 68.726,
+      "whisper_transcription_seconds": null,
+      "total_processing_seconds": 68.728,
+      "speed_vs_realtime": null
+    }
+  },
+  {
+    "timestamp": "2026-11-13T07:13:05.226844+00:00",
+    "filename": "Ishq Jalakar - Karvaan Dhurandhar Ranveer Singh Shashwat Sachdev Aditya Dhar.mp3",
+    "file_size_bytes": 6701337,
+    "file_size_mb": 6.39,
+    "audio_duration_seconds": null,
+    "metrics": {
+      "ffmpeg_extraction_seconds": 0.002,
+      "demucs_separation_seconds": 114.345,
+      "whisper_transcription_seconds": 118.407,
+      "total_processing_seconds": 232.754,
+      "speed_vs_realtime": null
+    }
+  },
+  {
+    "timestamp": "2026-11-13T07:23:38.586940+00:00",
+    "filename": "Skeletron - Mog Boom Boom Boom Ft. Wajaxx New Konkani Song 2025.mp3",
+    "file_size_bytes": 6344382,
+    "file_size_mb": 6.05,
+    "audio_duration_seconds": null,
+    "metrics": {
+      "ffmpeg_extraction_seconds": 0.002,
+      "demucs_separation_seconds": 117.912,
+      "whisper_transcription_seconds": 297.171,
+      "total_processing_seconds": 415.085,
+      "speed_vs_realtime": null
+    }
+  },
+  {
+    "timestamp": "2026-11-13T07:40:13.311172+00:00",
+    "filename": "Skeletron - Mog Boom Boom Boom Ft. Wajaxx New Konkani Song 2025.mp3",
+    "file_size_bytes": 6344382,
+    "file_size_mb": 6.05,
+    "audio_duration_seconds": null,
+    "metrics": {
+      "ffmpeg_extraction_seconds": 0.057,
+      "demucs_separation_seconds": 59.788,
+      "whisper_transcription_seconds": 200.305,
+      "total_processing_seconds": 260.15,
+      "speed_vs_realtime": null
+    }
+  },
+  {
+    "timestamp": "2026-11-13T07:51:35.624464+00:00",
+    "filename": "Skeletron - Mog Boom Boom Boom Ft. Wajaxx New Konkani Song 2025.mp3",
+    "file_size_bytes": 6344382,
+    "file_size_mb": 6.05,
+    "audio_duration_seconds": null,
+    "metrics": {
+      "ffmpeg_extraction_seconds": 0.064,
+      "demucs_separation_seconds": 62.282,
+      "whisper_transcription_seconds": 243.726,
+      "total_processing_seconds": 306.072,
+      "speed_vs_realtime": null
+    }
+  },
+  {
+    "timestamp": "2026-11-13T08:04:37.432511+00:00",
+    "filename": "French Montana - Unforgettable ft. Swae Lee - FrenchMontanaVEVO.mp3",
+    "file_size_bytes": 11482383,
+    "file_size_mb": 10.95,
+    "audio_duration_seconds": null,
+    "metrics": {
+      "ffmpeg_extraction_seconds": 0.003,
+      "demucs_separation_seconds": null,
+      "whisper_transcription_seconds": null,
+      "total_processing_seconds": 0.003,
+      "speed_vs_realtime": null
+    }
+  },
+  {
+    "timestamp": "2026-11-13T08:10:55.179618+00:00",
+    "filename": "French Montana - Unforgettable ft. Swae Lee - FrenchMontanaVEVO.mp3",
+    "file_size_bytes": 11482383,
+    "file_size_mb": 10.95,
+    "audio_duration_seconds": null,
+    "metrics": {
+      "ffmpeg_extraction_seconds": 0.059,
+      "demucs_separation_seconds": null,
+      "whisper_transcription_seconds": null,
+      "total_processing_seconds": 0.059,
+      "speed_vs_realtime": null
+    }
+  },
+  {
+    "timestamp": "2026-11-13T08:11:09.063211+00:00",
+    "filename": "Lil Nas X - Old Town Road Official Video ft. Billy Ray Cyrus.mp3",
+    "file_size_bytes": 6352384,
+    "file_size_mb": 6.06,
+    "audio_duration_seconds": null,
+    "metrics": {
+      "ffmpeg_extraction_seconds": 0.002,
+      "demucs_separation_seconds": null,
+      "whisper_transcription_seconds": null,
+      "total_processing_seconds": 0.002,
+      "speed_vs_realtime": null
+    }
+  },
+  {
+    "timestamp": "2026-11-13T08:11:18.088192+00:00",
+    "filename": "Sanam - Main Hoon.mp3",
+    "file_size_bytes": 8763383,
+    "file_size_mb": 8.36,
+    "audio_duration_seconds": null,
+    "metrics": {
+      "ffmpeg_extraction_seconds": 0.003,
+      "demucs_separation_seconds": null,
+      "whisper_transcription_seconds": null,
+      "total_processing_seconds": 0.003,
+      "speed_vs_realtime": null
+    }
+  },
+  {
+    "timestamp": "2026-11-13T08:12:49.362359+00:00",
+    "filename": "Ishq Jalakar - Karvaan Dhurandhar Ranveer Singh Shashwat Sachdev Aditya Dhar.mp3",
+    "file_size_bytes": 6701337,
+    "file_size_mb": 6.39,
+    "audio_duration_seconds": null,
+    "metrics": {
+      "ffmpeg_extraction_seconds": 0.003,
+      "demucs_separation_seconds": 60.726,
+      "whisper_transcription_seconds": 19.644,
+      "total_processing_seconds": 80.373,
+      "speed_vs_realtime": null
+    }
+  },
+  {
+    "timestamp": "2026-11-13T08:13:08.144125+00:00",
+    "filename": "Skeletron - Mog Boom Boom Boom Ft. Wajaxx New Konkani Song 2025.mp3",
+    "file_size_bytes": 6344382,
+    "file_size_mb": 6.05,
+    "audio_duration_seconds": null,
+    "metrics": {
+      "ffmpeg_extraction_seconds": 0.002,
+      "demucs_separation_seconds": null,
+      "whisper_transcription_seconds": null,
+      "total_processing_seconds": 0.002,
+      "speed_vs_realtime": null
+    }
+  },
+  {
+    "timestamp": "2026-11-13T08:13:17.769833+00:00",
+    "filename": "Sanam - Main Hoon.mp3",
+    "file_size_bytes": 8763383,
+    "file_size_mb": 8.36,
+    "audio_duration_seconds": null,
+    "metrics": {
+      "ffmpeg_extraction_seconds": 0.002,
+      "demucs_separation_seconds": null,
+      "whisper_transcription_seconds": null,
+      "total_processing_seconds": 0.002,
+      "speed_vs_realtime": null
+    }
+  },
+  {
+    "timestamp": "2026-11-13T09:10:07.100015+00:00",
+    "filename": "French Montana - Unforgettable ft. Swae Lee - FrenchMontanaVEVO.mp3",
+    "file_size_bytes": 11482383,
+    "file_size_mb": 10.95,
+    "audio_duration_seconds": null,
+    "metrics": {
+      "ffmpeg_extraction_seconds": 0.002,
+      "demucs_separation_seconds": null,
+      "whisper_transcription_seconds": null,
+      "total_processing_seconds": 0.002,
+      "speed_vs_realtime": null
+    }
+  },
+  {
+    "timestamp": "2026-11-13T09:13:35.490272+00:00",
+    "filename": "Sanam - Main Hoon.mp3",
+    "file_size_bytes": 8763383,
+    "file_size_mb": 8.36,
+    "audio_duration_seconds": null,
+    "metrics": {
+      "ffmpeg_extraction_seconds": 0.027,
+      "demucs_separation_seconds": null,
+      "whisper_transcription_seconds": null,
+      "total_processing_seconds": 0.027,
+      "speed_vs_realtime": null
+    }
+  },
+  {
+    "timestamp": "2026-11-13T09:17:44.922926+00:00",
+    "filename": "French Montana - Unforgettable ft. Swae Lee - FrenchMontanaVEVO.mp3",
+    "file_size_bytes": 11482383,
+    "file_size_mb": 10.95,
+    "audio_duration_seconds": null,
+    "metrics": {
+      "ffmpeg_extraction_seconds": 0.352,
+      "demucs_separation_seconds": null,
+      "whisper_transcription_seconds": null,
+      "total_processing_seconds": 0.352,
+      "speed_vs_realtime": null
+    }
+  },
+  {
+    "timestamp": "2026-11-23T15:47:22.129607+00:00",
+    "filename": "French Montana - Unforgettable ft. Swae Lee - FrenchMontanaVEVO.mp3",
+    "file_size_bytes": 11482383,
+    "file_size_mb": 10.95,
+    "audio_duration_seconds": null,
+    "metrics": {
+      "ffmpeg_extraction_seconds": 0.057,
+      "demucs_separation_seconds": null,
+      "whisper_transcription_seconds": null,
+      "total_processing_seconds": 0.057,
+      "speed_vs_realtime": null
+    }
+  },
+  {
+    "timestamp": "2026-11-23T15:53:13.710187+00:00",
+    "filename": "French Montana - Unforgettable ft. Swae Lee - FrenchMontanaVEVO.mp3",
+    "file_size_bytes": 11482383,
+    "file_size_mb": 10.95,
+    "audio_duration_seconds": null,
+    "metrics": {
+      "ffmpeg_extraction_seconds": 0.003,
+      "demucs_separation_seconds": null,
+      "whisper_transcription_seconds": null,
+      "total_processing_seconds": 0.003,
+      "speed_vs_realtime": null
+    }
+  },
+  {
+    "timestamp": "2026-11-23T16:08:34.823819+00:00",
+    "filename": "French Montana - Unforgettable ft. Swae Lee - FrenchMontanaVEVO.mp3",
+    "file_size_bytes": 11482383,
+    "file_size_mb": 10.95,
+    "audio_duration_seconds": null,
+    "metrics": {
+      "ffmpeg_extraction_seconds": 0.002,
+      "demucs_separation_seconds": null,
+      "whisper_transcription_seconds": null,
+      "total_processing_seconds": 0.002,
+      "speed_vs_realtime": null
+    }
+  },
+  {
+    "timestamp": "2026-12-01T15:31:57.403269+00:00",
+    "filename": "French Montana - Unforgettable ft. Swae Lee - FrenchMontanaVEVO.mp3",
+    "file_size_bytes": 11482383,
+    "file_size_mb": 10.95,
+    "audio_duration_seconds": null,
+    "metrics": {
+      "ffmpeg_extraction_seconds": 0.056,
+      "demucs_separation_seconds": 102.771,
+      "whisper_transcription_seconds": null,
+      "total_processing_seconds": 102.827,
+      "speed_vs_realtime": null
+    }
+  },
+  {
+    "timestamp": "2026-12-01T15:34:11.805978+00:00",
+    "filename": "Ishq Jalakar - Karvaan Dhurandhar Ranveer Singh Shashwat Sachdev Aditya Dhar.mp3",
+    "file_size_bytes": 6701337,
+    "file_size_mb": 6.39,
+    "audio_duration_seconds": null,
+    "metrics": {
+      "ffmpeg_extraction_seconds": 0.001,
+      "demucs_separation_seconds": 60.708,
+      "whisper_transcription_seconds": 15.128,
+      "total_processing_seconds": 75.837,
+      "speed_vs_realtime": null
+    }
+  },
+  {
+    "timestamp": "2026-12-01T15:37:52.534849+00:00",
+    "filename": "French Montana - Unforgettable ft. Swae Lee - FrenchMontanaVEVO.mp3",
+    "file_size_bytes": 11482383,
+    "file_size_mb": 10.95,
+    "audio_duration_seconds": null,
+    "metrics": {
+      "ffmpeg_extraction_seconds": 0.001,
+      "demucs_separation_seconds": 104.283,
+      "whisper_transcription_seconds": null,
+      "total_processing_seconds": 104.284,
+      "speed_vs_realtime": null
+    }
+  }
+]

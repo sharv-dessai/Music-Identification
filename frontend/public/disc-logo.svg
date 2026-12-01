@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+  <!-- First vertical line -->
+  <line x1="25" y1="20" x2="25" y2="80" stroke-width="7" />
+  <!-- Second vertical line -->
+  <line x1="37" y1="20" x2="37" y2="80" stroke-width="7" />
+  <!-- Right triangular arrow / chevron -->
+  <polyline points="49,20 85,50 49,80" stroke-width="7" fill="none" />
+</svg>
+

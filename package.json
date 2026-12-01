@@ -1,0 +1,26 @@
+{
+  "name": "music-identification-system",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Music Vocal Isolation, Synchronized Lyrics Alignment & Live Karaoke System",
+  "scripts": {
+    "start": "python start_all.py",
+    "start:demo": "python demo/run_offline_demo.py",
+    "frontend:dev": "npm --prefix frontend run dev",
+    "frontend:build": "npm --prefix frontend run build",
+    "backend:test": "backend\\venv\\Scripts\\python.exe -m pytest backend/tests/ -v",
+    "docker:up": "docker-compose up --build",
+    "docker:down": "docker-compose down"
+  },
+  "keywords": [
+    "karaoke",
+    "demucs",
+    "whisper",
+    "fastapi",
+    "react",
+    "teleprompter"
+  ],
+  "author": "",
+  "license": "MIT"
+}
+
