@@ -3,6 +3,21 @@ import axios from 'axios'
 import { Header } from './Header'
 import { romanizeWord } from './SimpleKaraokeView'
 import type { LyricLine, WordTimestamp } from './SimpleKaraokeView'
+import type { AuthUser } from '../types/auth'
+import {
+  DotMatrixClock,
+  MicIcon,
+  MicOffIcon,
+  MoreDotsIcon,
+  MusicNoteIcon,
+  PauseIcon,
+  PlayIcon,
+  RepeatIcon,
+  SkipBackIcon,
+  SkipForwardIcon,
+  SpeakerMutedIcon,
+  SpeakerOnIcon,
+} from './PlayerIcons'
 
 interface JobResult {
   status: string
@@ -77,14 +92,24 @@ function formatDigitalTime(seconds: number): string {
   return `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`
 }
 
-export const KaraokePlayer: React.FC = () => {
+interface KaraokePlayerProps {
+  user?: AuthUser | null
+  onLogout?: () => void
+}
+
+export const KaraokePlayer: React.FC<KaraokePlayerProps> = ({ user, onLogout }) => {
   const [scriptMode, setScriptMode] = useState<ScriptMode>('hinglish')
   const [currentTime, setCurrentTime] = useState<number>(0)
   const [duration, setDuration] = useState<number>(0)
   const [isPlaying, setIsPlaying] = useState<boolean>(false)
   const [volume] = useState<number>(1)
   const [isMuted, setIsMuted] = useState<boolean>(false)
+  const [isLooping, setIsLooping] = useState<boolean>(false)
   const [isDragOver, setIsDragOver] = useState<boolean>(false)
+  const [moreMenuOpen, setMoreMenuOpen] = useState<boolean>(false)
+  const moreMenuRef = useRef<HTMLDivElement | null>(null)
+  const progressBarRef = useRef<HTMLDivElement | null>(null)
+  const isScrubbingRef = useRef<boolean>(false)
 
   // Real uploaded track list - strictly driven by user uploads
   const [tracks, setTracks] = useState<UploadedTrack[]>([])
@@ -115,7 +140,14 @@ export const KaraokePlayer: React.FC = () => {
   const crossfadeAnimRef = useRef<number | null>(null)
 
   useEffect(() => {
+    const handleOutsideClick = (event: MouseEvent) => {
+      if (moreMenuRef.current && !moreMenuRef.current.contains(event.target as Node)) {
+        setMoreMenuOpen(false)
+      }
+    }
+    document.addEventListener('mousedown', handleOutsideClick)
     return () => {
+      document.removeEventListener('mousedown', handleOutsideClick)
       if (pollIntervalRef.current) clearInterval(pollIntervalRef.current)
       if (crossfadeAnimRef.current) cancelAnimationFrame(crossfadeAnimRef.current)
     }
@@ -291,6 +323,25 @@ export const KaraokePlayer: React.FC = () => {
     setCurrentTime(validTime)
     if (originalAudioRef.current) originalAudioRef.current.currentTime = validTime
     if (instrumentalAudioRef.current && instrumentalUrl) instrumentalAudioRef.current.currentTime = validTime
+  }
+
+  const scrubFromClientX = (clientX: number) => {
+    if (!progressBarRef.current || !duration) return
+    const rect = progressBarRef.current.getBoundingClientRect()
+    const ratio = Math.max(0, Math.min(1, (clientX - rect.left) / rect.width))
+    seekTo(ratio * duration)
+  }
+
+  const handleTrackEnded = () => {
+    if (isLooping && originalAudioRef.current) {
+      seekTo(0)
+      if (instrumentalAudioRef.current && instrumentalUrl) {
+        instrumentalAudioRef.current.play().catch(() => {})
+      }
+      originalAudioRef.current.play().then(() => setIsPlaying(true)).catch(() => {})
+    } else {
+      setIsPlaying(false)
+    }
   }
 
   const handleToggleVocalOff = () => {
@@ -588,7 +639,7 @@ export const KaraokePlayer: React.FC = () => {
             instrumentalAudioRef.current.pause()
           }
         }}
-        onEnded={() => setIsPlaying(false)}
+        onEnded={handleTrackEnded}
         preload="auto"
         className="hidden"
       />
@@ -614,7 +665,9 @@ export const KaraokePlayer: React.FC = () => {
             }
           }
         }}
-        onEnded={() => setIsPlaying(false)}
+        onEnded={() => {
+          if (!isLooping) setIsPlaying(false)
+        }}
         preload="auto"
         className="hidden"
       />
@@ -626,6 +679,12 @@ export const KaraokePlayer: React.FC = () => {
         scriptMode={scriptMode}
         onToggleScript={(m) => setScriptMode(m)}
         onUploadClick={() => fileInputRef.current?.click()}
+        user={user}
+        onLogout={() => {
+          originalAudioRef.current?.pause()
+          instrumentalAudioRef.current?.pause()
+          onLogout?.()
+        }}
         onBackClick={() => {
           if (tracks.length > 0) {
             // Deselect tracks and return to upload view
@@ -663,8 +722,12 @@ export const KaraokePlayer: React.FC = () => {
                 : 'border-white/20 bg-white/[0.06] hover:border-white/40 hover:bg-white/[0.09]'
             }`}
           >
-            <div className={`text-5xl transition-transform duration-300 ${isDragOver ? 'scale-125' : ''}`}>
-              🎵
+            <div
+              className={`w-16 h-16 rounded-2xl bg-white/[0.08] border border-white/15 flex items-center justify-center text-white shadow-[0_8px_30px_rgba(0,0,0,0.35)] transition-transform duration-300 ${
+                isDragOver ? 'scale-115' : ''
+              }`}
+            >
+              <MusicNoteIcon className="w-8 h-8 text-white" />
             </div>
             <div className="flex flex-col gap-1.5">
               <h3 className="text-xl font-bold text-white tracking-tight">
@@ -747,152 +810,243 @@ export const KaraokePlayer: React.FC = () => {
                 {activeTrack?.title || 'No track selected'}
               </h3>
 
-            {/* Huge Digital Clock Display: direct binding to HTML5 Audio */}
-            <div className="flex items-baseline gap-4 mt-1">
-              <span 
-                className="font-mono text-5xl sm:text-7xl font-light tracking-widest text-white/95 select-all drop-shadow-[0_0_20px_rgba(255,255,255,0.25)]"
-                style={{ letterSpacing: '0.08em' }}
-              >
-                {formatDigitalTime(currentTime)}
-              </span>
-              <span className="text-[11px] font-mono text-white/60 px-3 py-1 rounded-full bg-white/[0.08] border border-white/10 backdrop-blur-md">
+            {/* Dotted Digital Clock Display */}
+            <div className="flex items-center gap-3.5 mt-1">
+              <DotMatrixClock time={formatDigitalTime(currentTime)} className="h-11 sm:h-14" />
+              <span className="text-[11px] font-mono text-white/55 px-2.5 py-1 rounded-full bg-white/[0.06] border border-white/10 backdrop-blur-md">
                 / {formatDigitalTime(duration)}
               </span>
             </div>
 
-            {/* Progress Timeline Slider */}
-            <div className="flex items-center gap-3 w-full max-w-lg mt-1">
-              <input
-                type="range"
-                min="0"
-                max={duration || 1}
-                step="0.1"
-                value={currentTime}
-                onChange={(e) => seekTo(parseFloat(e.target.value))}
-                className="w-full accent-white cursor-pointer h-1.5 bg-white/20 rounded-full hover:h-2 transition-all"
-              />
-            </div>
+            {/* Dotted Pill Progress Scrubber */}
+            {(() => {
+              const progressRatio = duration > 0 ? Math.max(0, Math.min(1, currentTime / duration)) : 0
+              const progressPercent = progressRatio * 100
+              const dotCount = 52
+              return (
+                <div
+                  ref={progressBarRef}
+                  role="slider"
+                  tabIndex={0}
+                  aria-label="Audio playback progress"
+                  aria-valuemin={0}
+                  aria-valuemax={Math.round(duration || 0)}
+                  aria-valuenow={Math.round(currentTime)}
+                  onKeyDown={(e) => {
+                    if (e.key === 'ArrowRight') seekTo(currentTime + 5)
+                    if (e.key === 'ArrowLeft') seekTo(currentTime - 5)
+                  }}
+                  onPointerDown={(e) => {
+                    isScrubbingRef.current = true
+                    e.currentTarget.setPointerCapture(e.pointerId)
+                    scrubFromClientX(e.clientX)
+                  }}
+                  onPointerMove={(e) => {
+                    if (isScrubbingRef.current) scrubFromClientX(e.clientX)
+                  }}
+                  onPointerUp={(e) => {
+                    isScrubbingRef.current = false
+                    if (e.currentTarget.hasPointerCapture(e.pointerId)) {
+                      e.currentTarget.releasePointerCapture(e.pointerId)
+                    }
+                  }}
+                  className="relative w-full max-w-lg h-12 rounded-full border border-white/15 bg-white/[0.04] hover:bg-white/[0.07] backdrop-blur-2xl px-5 flex flex-col justify-end pb-2.5 cursor-pointer select-none touch-none transition-colors shadow-[inset_0_1px_1px_rgba(255,255,255,0.08)]"
+                >
+                  {/* Timestamp + Vertical White Bar Playhead */}
+                  <div
+                    className="absolute top-2 -translate-x-full flex items-center gap-1.5 pointer-events-none transition-[left] duration-75"
+                    style={{ left: `${Math.max(12, Math.min(96, progressPercent))}%` }}
+                  >
+                    <span className="text-[10px] font-mono text-white/80 tracking-tight leading-none">
+                      {formatDigitalTime(currentTime)}
+                    </span>
+                    <span className="inline-block w-[3px] h-3.5 rounded-full bg-white shadow-[0_0_8px_rgba(255,255,255,0.95)]" />
+                  </div>
 
-            {/* Bottom Player Action Row: 7 buttons matching screenshot */}
-            <div className="flex items-center gap-3 sm:gap-4 mt-2">
-              {/* 1. Mute / Unmute */}
+                  {/* Dot Matrix Track Row */}
+                  <div className="flex items-center justify-between w-full pointer-events-none">
+                    {Array.from({ length: dotCount }).map((_, idx) => {
+                      const dotPos = idx / (dotCount - 1)
+                      const isPlayed = dotPos <= progressRatio
+                      return (
+                        <span
+                          key={idx}
+                          className={`w-[3px] h-[3px] rounded-full transition-colors ${
+                            isPlayed ? 'bg-white/85 shadow-[0_0_4px_rgba(255,255,255,0.6)]' : 'bg-white/20'
+                          }`}
+                        />
+                      )
+                    })}
+                  </div>
+                </div>
+              )
+            })()}
+
+            {/* Redesigned Bottom Player Controls Row matching reference screenshot */}
+            <div className="flex items-center justify-between w-full max-w-lg mt-2 gap-2">
+              {/* Left: Circular Mute / Unmute */}
               <button
                 type="button"
                 onClick={handleToggleMute}
                 title={isMuted ? 'Unmute' : 'Mute'}
-                className="w-10 h-10 rounded-full bg-white/[0.08] hover:bg-white/[0.16] border border-white/15 flex items-center justify-center text-sm text-white/80 hover:text-white transition backdrop-blur-xl"
+                className="w-11 h-11 rounded-full bg-white/[0.07] hover:bg-white/[0.15] border border-white/15 flex items-center justify-center text-white/85 hover:text-white transition backdrop-blur-2xl cursor-pointer shrink-0 shadow-[0_8px_20px_rgba(0,0,0,0.3)]"
               >
-                {isMuted ? '🔇' : '🔊'}
+                {isMuted ? (
+                  <SpeakerMutedIcon className="w-4 h-4" />
+                ) : (
+                  <SpeakerOnIcon className="w-4 h-4" />
+                )}
               </button>
 
-              {/* 2. Vocal / Karaoke Stem Toggle */}
-              <button
-                type="button"
-                onClick={handleToggleVocalOff}
-                title={
-                  !instrumentalUrl
-                    ? isLoading
-                      ? 'Separating vocals (AI processing)... Karaoke mode ready soon'
-                      : 'Instrumental stem not available'
-                    : audioMode === 'karaoke'
-                    ? 'Switch to Original Vocals'
-                    : 'Switch to Karaoke (Vocals Removed)'
-                }
-                className={`px-3 py-1.5 rounded-full border text-xs font-semibold transition backdrop-blur-xl flex items-center gap-1.5 cursor-pointer ${
-                  audioMode === 'karaoke'
-                    ? 'bg-white text-slate-950 border-white font-bold shadow-[0_0_15px_rgba(255,255,255,0.4)]'
-                    : !instrumentalUrl && isLoading
-                    ? 'bg-white/[0.04] text-white/50 border-white/10 animate-pulse'
-                    : 'bg-white/[0.08] text-white/80 border-white/15 hover:bg-white/[0.16]'
-                }`}
-              >
-                <span>
-                  {!instrumentalUrl && isLoading
-                    ? '⏳'
-                    : audioMode === 'karaoke'
-                    ? '🎙️❌'
-                    : '🎙️'}
-                </span>
-                <span>
-                  {!instrumentalUrl && isLoading
-                    ? 'Isolating...'
-                    : audioMode === 'karaoke'
-                    ? 'Karaoke'
-                    : 'Vocal'}
-                </span>
-              </button>
-
-              {/* 3. Previous Track / Restart */}
-              <button
-                type="button"
-                onClick={() => seekTo(0)}
-                title="Restart Track"
-                className="w-10 h-10 rounded-full bg-white/[0.08] hover:bg-white/[0.16] border border-white/15 flex items-center justify-center text-sm text-white/80 hover:text-white transition backdrop-blur-xl"
-              >
-                ⏮
-              </button>
-
-              {/* 4. Large Circular Glowing White Play/Pause Button */}
-              <button
-                type="button"
-                onClick={handleTogglePlay}
-                className="w-13 h-13 sm:w-14 sm:h-14 rounded-full bg-white text-slate-950 flex items-center justify-center text-xl sm:text-2xl font-black shadow-[0_0_25px_rgba(255,255,255,0.7)] hover:scale-105 active:scale-95 transition-all cursor-pointer"
-              >
-                {isPlaying ? '⏸' : '▶'}
-              </button>
-
-              {/* 5. Next Line */}
-              <button
-                type="button"
-                onClick={() => {
-                  if (nextLine) seekTo(nextLine.start)
-                }}
-                title="Skip to Next Lyric Line"
-                className="w-10 h-10 rounded-full bg-white/[0.08] hover:bg-white/[0.16] border border-white/15 flex items-center justify-center text-sm text-white/80 hover:text-white transition backdrop-blur-xl"
-              >
-                ⏭
-              </button>
-
-              {/* 6. Repeat / Reset */}
-              <button
-                type="button"
-                onClick={() => seekTo(0)}
-                title="Replay from Beginning"
-                className="w-10 h-10 rounded-full bg-white/[0.08] hover:bg-white/[0.16] border border-white/15 flex items-center justify-center text-sm text-white/80 hover:text-white transition backdrop-blur-xl"
-              >
-                🔁
-              </button>
-
-              {/* 7. Export / Upload Options */}
-              {jobId && timestamps.length > 0 ? (
-                <div className="flex items-center gap-1.5 ml-1">
-                  <a
-                    href={`/api/export/lrc/${jobId}`}
-                    download
-                    title="Download LRC Lyrics"
-                    className="px-2.5 py-1.5 rounded-full bg-white/[0.08] hover:bg-white/[0.16] border border-white/15 text-[11px] font-semibold text-amber-300 transition backdrop-blur-xl"
-                  >
-                    LRC
-                  </a>
-                  <a
-                    href={`/api/export/srt/${jobId}`}
-                    download
-                    title="Download SRT Subtitles"
-                    className="px-2.5 py-1.5 rounded-full bg-white/[0.08] hover:bg-white/[0.16] border border-white/15 text-[11px] font-semibold text-sky-300 transition backdrop-blur-xl"
-                  >
-                    SRT
-                  </a>
-                </div>
-              ) : (
+              {/* Center Grouped Frosted Transport Pill */}
+              <div className="flex items-center gap-1.5 sm:gap-2 px-2 py-1.5 rounded-full bg-white/[0.05] border border-white/12 backdrop-blur-2xl shadow-[0_12px_30px_rgba(0,0,0,0.4)]">
+                {/* Karaoke / Vocal Stem Toggle */}
                 <button
                   type="button"
-                  onClick={() => fileInputRef.current?.click()}
-                  title="Upload Another Song"
-                  className="w-10 h-10 rounded-full bg-white/[0.08] hover:bg-white/[0.16] border border-white/15 flex items-center justify-center text-sm text-white/80 hover:text-white transition backdrop-blur-xl"
+                  onClick={handleToggleVocalOff}
+                  title={
+                    !instrumentalUrl
+                      ? isLoading
+                        ? 'Separating vocals (AI processing)... Karaoke mode ready soon'
+                        : 'Instrumental stem not available'
+                      : audioMode === 'karaoke'
+                      ? 'Switch to Original Vocals'
+                      : 'Switch to Karaoke (Vocals Removed)'
+                  }
+                  className={`h-10 px-3 rounded-full border text-xs font-semibold transition flex items-center gap-1.5 cursor-pointer ${
+                    audioMode === 'karaoke'
+                      ? 'bg-white text-slate-950 border-white font-bold shadow-[0_0_16px_rgba(255,255,255,0.45)]'
+                      : !instrumentalUrl && isLoading
+                      ? 'bg-white/[0.04] text-white/55 border-white/10 animate-pulse'
+                      : 'bg-white/[0.07] text-white/85 border-white/15 hover:bg-white/[0.15]'
+                  }`}
                 >
-                  +
+                  {!instrumentalUrl && isLoading ? (
+                    <span className="w-3.5 h-3.5 rounded-full border-2 border-white/50 border-t-transparent animate-spin" />
+                  ) : audioMode === 'karaoke' ? (
+                    <MicOffIcon className="w-3.5 h-3.5" />
+                  ) : (
+                    <MicIcon className="w-3.5 h-3.5" />
+                  )}
+                  <span className="hidden sm:inline">
+                    {!instrumentalUrl && isLoading
+                      ? 'Isolating'
+                      : audioMode === 'karaoke'
+                      ? 'Karaoke'
+                      : 'Vocal'}
+                  </span>
                 </button>
-              )}
+
+                {/* Restart / Previous Track */}
+                <button
+                  type="button"
+                  onClick={() => seekTo(0)}
+                  title="Restart Track"
+                  className="w-10 h-10 rounded-full bg-white/[0.06] hover:bg-white/[0.15] border border-white/12 flex items-center justify-center text-white/80 hover:text-white transition cursor-pointer"
+                >
+                  <SkipBackIcon className="w-4 h-4" />
+                </button>
+
+                {/* Large Glowing White Center Play / Pause Button */}
+                <button
+                  type="button"
+                  onClick={handleTogglePlay}
+                  title={isPlaying ? 'Pause' : 'Play'}
+                  className="w-13 h-13 sm:w-14 sm:h-14 rounded-full bg-white text-slate-950 flex items-center justify-center shadow-[0_0_25px_rgba(255,255,255,0.7)] hover:scale-105 active:scale-95 transition-all cursor-pointer"
+                >
+                  {isPlaying ? (
+                    <PauseIcon className="w-5 h-5" />
+                  ) : (
+                    <PlayIcon className="w-5 h-5 translate-x-[1px]" />
+                  )}
+                </button>
+
+                {/* Skip to Next Lyric Line */}
+                <button
+                  type="button"
+                  onClick={() => {
+                    if (nextLine) seekTo(nextLine.start)
+                  }}
+                  title="Skip to Next Lyric Line"
+                  className="w-10 h-10 rounded-full bg-white/[0.06] hover:bg-white/[0.15] border border-white/12 flex items-center justify-center text-white/80 hover:text-white transition cursor-pointer"
+                >
+                  <SkipForwardIcon className="w-4 h-4" />
+                </button>
+
+                {/* Loop / Repeat Toggle */}
+                <button
+                  type="button"
+                  onClick={() => setIsLooping((prev) => !prev)}
+                  title={isLooping ? 'Loop On (Click to disable)' : 'Loop Off (Click to repeat track)'}
+                  className={`w-10 h-10 rounded-full border flex items-center justify-center transition cursor-pointer ${
+                    isLooping
+                      ? 'bg-white/90 text-slate-950 border-white shadow-[0_0_12px_rgba(255,255,255,0.4)]'
+                      : 'bg-white/[0.06] hover:bg-white/[0.15] border-white/12 text-white/80 hover:text-white'
+                  }`}
+                >
+                  <RepeatIcon className="w-4 h-4" />
+                </button>
+              </div>
+
+              {/* Right: Circular More Actions (⋮) Button */}
+              <div ref={moreMenuRef} className="relative shrink-0">
+                <button
+                  type="button"
+                  onClick={() => setMoreMenuOpen((prev) => !prev)}
+                  title="More Options (Export Lyrics & Upload)"
+                  className="w-11 h-11 rounded-full bg-white/[0.07] hover:bg-white/[0.15] border border-white/15 flex items-center justify-center text-white/85 hover:text-white transition backdrop-blur-2xl cursor-pointer shadow-[0_8px_20px_rgba(0,0,0,0.3)]"
+                >
+                  <MoreDotsIcon className="w-4 h-4" />
+                </button>
+
+                {moreMenuOpen && (
+                  <div className="absolute right-0 bottom-14 w-48 rounded-2xl bg-[#101a16]/95 border border-white/15 shadow-[0_20px_50px_rgba(0,0,0,0.8)] backdrop-blur-2xl p-2 z-50 flex flex-col gap-1">
+                    {jobId && timestamps.length > 0 && (
+                      <>
+                        <a
+                          href={`/api/export/lrc/${jobId}`}
+                          download
+                          onClick={() => setMoreMenuOpen(false)}
+                          className="w-full px-3 py-2 rounded-xl hover:bg-white/10 text-xs font-medium text-amber-300 flex items-center justify-between transition"
+                        >
+                          <span>Download LRC</span>
+                          <span className="text-[10px] text-white/45">.lrc</span>
+                        </a>
+                        <a
+                          href={`/api/export/srt/${jobId}`}
+                          download
+                          onClick={() => setMoreMenuOpen(false)}
+                          className="w-full px-3 py-2 rounded-xl hover:bg-white/10 text-xs font-medium text-sky-300 flex items-center justify-between transition"
+                        >
+                          <span>Download SRT</span>
+                          <span className="text-[10px] text-white/45">.srt</span>
+                        </a>
+                        <div className="h-px bg-white/10 my-0.5" />
+                      </>
+                    )}
+                    <button
+                      type="button"
+                      onClick={() => {
+                        seekTo(0)
+                        setMoreMenuOpen(false)
+                      }}
+                      className="w-full text-left px-3 py-2 rounded-xl hover:bg-white/10 text-xs font-medium text-white/85 transition cursor-pointer"
+                    >
+                      Replay from Beginning
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setMoreMenuOpen(false)
+                        fileInputRef.current?.click()
+                      }}
+                      className="w-full text-left px-3 py-2 rounded-xl hover:bg-white/10 text-xs font-medium text-white/85 transition cursor-pointer"
+                    >
+                      Upload Another Song
+                    </button>
+                  </div>
+                )}
+              </div>
             </div>
           </div>
 

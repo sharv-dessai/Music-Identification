@@ -237,7 +237,7 @@ export const SimpleKaraokeView: React.FC<SimpleKaraokeViewProps> = ({
                 }`}
               >
                 <span>{scriptMode === 'hinglish' ? '🔤' : 'अ'}</span>
-                <span>{scriptMode === 'hinglish' ? 'Hinglish' : 'हिंदी'}</span>
+                <span>{scriptMode === 'hinglish' ? 'English' : 'हिंदी'}</span>
               </button>
             )}
           </div>

@@ -23,6 +23,7 @@ try:
     from services.lyrics_fetcher import async_fetch_timestamped_lyrics
     from services.cleanup import cleanup_old_files, periodic_cleanup_loop
     from services.exporter import router as export_router, set_jobs_store
+    from services.auth import router as auth_router
     from services.benchmark import PipelineBenchmark
 except ImportError:
     from backend.services.vocal_isolator import isolate_vocals
@@ -31,6 +32,7 @@ except ImportError:
     from backend.services.lyrics_fetcher import async_fetch_timestamped_lyrics
     from backend.services.cleanup import cleanup_old_files, periodic_cleanup_loop
     from backend.services.exporter import router as export_router, set_jobs_store
+    from backend.services.auth import router as auth_router
     from backend.services.benchmark import PipelineBenchmark
 
 DATA_DIR = BACKEND_DIR / "data"
@@ -86,8 +88,9 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-# Include subtitle/lyrics exporter router
+# Include subtitle/lyrics exporter and authentication routers
 app.include_router(export_router)
+app.include_router(auth_router)
 
 # Mount static file routes so frontend can stream media and stems
 app.mount("/static/stems", StaticFiles(directory=str(STEMS_DIR)), name="stems")
